@@ -15,7 +15,7 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
 
 body{
@@ -31,12 +31,13 @@ body{
     radial-gradient(760px 560px at 8% 102%, rgba(54,214,166,.08), transparent 60%);
   background-size:30px 30px, 100% 100%, 100% 100%;
   background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
 }
 a{ color:inherit; }
 img,svg,canvas{ display:block; max-width:100%; }
 :focus-visible{ outline:2px solid var(--azul-br); outline-offset:3px; border-radius:4px; }
 
-.wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+.wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 clamp(18px,4vw,28px); }
 
 /* ---------- Tipografía base ---------- */
 h1,h2,h3{ font-family:var(--font-display); font-weight:700; line-height:1.06; letter-spacing:-.02em; margin:0; color:#fff; }
@@ -73,21 +74,21 @@ nav a:hover{ color:#fff; }
 .btn-ghost:hover{ border-color:#fff; }
 
 /* ---------- Hero ---------- */
-.hero{ position:relative; overflow:hidden; min-height:100vh; display:flex; align-items:center; padding:120px 0 90px; }
+.hero{ position:relative; overflow:hidden; min-height:100vh; min-height:100svh; display:flex; align-items:center; padding:120px 0 90px; }
 #net{ position:absolute; inset:0; width:100%; height:100%; z-index:0; }
 .hero-inner{ position:relative; z-index:2; max-width:880px; }
 .pill{ display:inline-flex; align-items:center; gap:9px; font-family:var(--font-display); font-size:13px; font-weight:500; color:var(--t2); border:1px solid var(--borde); border-radius:999px; padding:7px 15px; margin:0 0 28px; background:rgba(255,255,255,.03); }
 .pill .d{ width:7px; height:7px; border-radius:50%; background:var(--verde); box-shadow:0 0 0 4px rgba(54,214,166,.18); }
 h1{ font-size:clamp(2.7rem,6.2vw,5rem); line-height:1.02; letter-spacing:-.035em; margin:0 0 26px; max-width:18ch; }
 h1 .tf{ background:linear-gradient(90deg,var(--azul-br),var(--verde)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600; }
-.lede{ font-size:1.22rem; color:var(--t2); max-width:52ch; margin:0 0 40px; }
+.lede{ font-size:clamp(1.05rem,2.4vw,1.22rem); color:var(--t2); max-width:52ch; margin:0 0 40px; }
 .actions{ display:flex; gap:14px; flex-wrap:wrap; }
 .hero-foot{ position:absolute; left:0; right:0; bottom:28px; z-index:2; }
 .hero-foot .wrap{ display:flex; gap:30px; flex-wrap:wrap; font-family:var(--font-display); font-size:13.5px; color:var(--t3); }
 .hero-foot b{ color:var(--t2); font-weight:600; }
 
 /* ---------- Secciones ---------- */
-section{ padding:104px 0; position:relative; }
+section{ padding:clamp(64px,9vw,104px) 0; position:relative; }
 .shead{ max-width:60ch; margin:0 0 56px; }
 .kicker{ display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-weight:600; font-size:13px; color:var(--azul-br); margin:0 0 16px; }
 .kicker::before{ content:""; width:22px; height:1.5px; background:var(--azul-br); }
@@ -147,12 +148,26 @@ h2{ font-size:clamp(2rem,4vw,2.9rem); margin:0 0 16px; }
 .foot{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
 .foot small{ font-family:var(--font-display); font-size:13px; color:var(--t3); }
 
-/* ---------- Responsive ---------- */
+/* ============================================================
+   Responsive — escalera de breakpoints
+   >1024 escritorio/Mac · ≤1024 portátil/tablet horizontal ·
+   ≤880 tablet vertical/teléfono grande · ≤600 teléfono · ≤420 teléfono chico
+   ============================================================ */
+
+/* ---------- Portátiles y tablets en horizontal (solo holguras) ---------- */
+@media(max-width:1024px){
+  .about-in{ gap:44px; padding:56px 44px; }
+  .cta{ padding:64px 44px; }
+  .proc{ gap:0 12px; }
+  .pnode{ padding:0 16px; }
+}
+
+/* ---------- Tablets en vertical y teléfonos grandes: menú y una columna ---------- */
 @media(max-width:880px){
   nav{
     position:absolute; top:74px; left:0; right:0; display:none; flex-direction:column; gap:0;
     background:rgba(9,14,32,.97); backdrop-filter:blur(12px); border-bottom:1px solid var(--borde);
-    padding:12px 28px 22px;
+    padding:12px clamp(18px,4vw,28px) 22px;
   }
   nav.open{ display:flex; }
   nav a{ padding:13px 0; font-size:17px; }
@@ -161,9 +176,29 @@ h2{ font-size:clamp(2rem,4vw,2.9rem); margin:0 0 16px; }
 
   .cards{ grid-template-columns:1fr; }
   .about-in{ grid-template-columns:1fr; gap:40px; padding:48px 30px; }
-  .proc{ grid-template-columns:1fr 1fr; gap:38px 0; }
+  .proc{ grid-template-columns:1fr 1fr; gap:38px 24px; }
+  .pnode{ padding:0; }
   .pnode:not(:last-child)::after{ display:none; }
-  .hero{ min-height:auto; padding:130px 0 90px; }
-  .hero-foot{ position:static; margin-top:48px; }
+  .hero{ min-height:auto; flex-direction:column; align-items:flex-start; justify-content:center; padding:120px 0 80px; }
+  .hero-foot{ position:static; width:100%; margin-top:44px; }
   .cta{ padding:52px 26px; }
+}
+
+/* ---------- Teléfonos ---------- */
+@media(max-width:600px){
+  .hdr{ height:64px; }
+  nav{ top:64px; }
+  .hero{ padding:104px 0 72px; }
+  .actions{ gap:12px; }
+  .actions .btn{ flex:1 1 180px; }      /* crecen y, si no caben, pasan a ancho completo */
+  .hero-foot .wrap{ gap:10px 22px; }
+  .cta-contacts{ flex-direction:column; gap:12px; margin-top:26px; }
+}
+
+/* ---------- Teléfonos pequeños ---------- */
+@media(max-width:420px){
+  .proc{ grid-template-columns:1fr; gap:28px; }
+  .about-in{ padding:40px 22px; }
+  .card{ padding:28px 24px; }
+  .stat-n{ font-size:1.6rem; min-width:64px; }
 }
