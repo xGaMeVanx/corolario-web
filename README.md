@@ -56,8 +56,3 @@ Abre **PowerShell como administrador** en esta carpeta y ejecuta:
 Crea el sitio **Corolario** en `http://localhost:8080` sin tocar el *Default Web Site*.
 Para publicar en el puerto 80 o con un dominio, ver los parámetros del script.
 
-## Contacto de la empresa
-
-- Web: corolario.net
-- Email: marioar@corolario.net
-- Tel: +52 55 1385 8177
