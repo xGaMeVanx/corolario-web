@@ -11,25 +11,29 @@ Sitio **estático** (HTML/CSS/JS, sin dependencias ni build) pensado para alojar
 corolario-web/
 ├─ index.html          Página principal (una sola página)
 ├─ web.config          Configuración de IIS (default doc, caché, compresión, cabeceras)
-├─ css/styles.css      Estilos (sistema de marca Corolario v1.0)
-├─ js/main.js          Menú móvil + año dinámico
+├─ css/styles.css      Estilos (sistema de marca Corolario v2.0 — oscuro)
+├─ js/main.js          Menú móvil, año dinámico, header y fondo animado
 ├─ assets/
 │  ├─ img/             Favicons, OG image, hero, patrón
 │  └─ logos/           Logotipos del kit de marca
 └─ deploy-iis.ps1      Despliegue automático en IIS (ejecutar como administrador)
 ```
 
-## Sistema de marca
+## Sistema de marca (v2.0 — oscuro corporativo)
 
-| Color            | Hex       | Uso                 |
-|------------------|-----------|---------------------|
-| Tinta            | `#10243E` | Primario / fondos   |
-| Verde QED        | `#3C8C6E` | Acentos             |
-| Hueso            | `#F2EFE9` | Fondo claro         |
-| Grafito          | `#454B54` | Texto secundario    |
-| Coral            | `#E8623D` | Llamadas a la acción|
+| Color          | Hex       | Uso                          |
+|----------------|-----------|------------------------------|
+| Fondo          | `#090E20` | Fondo global                 |
+| Tinta          | `#0A1024` | Superficies / hero           |
+| Azul eléctrico | `#3A63FF` | Acción primaria / acentos    |
+| Azul claro     | `#6E90FF` | Acento secundario / enlaces  |
+| Verde QED      | `#36D6A6` | Nodo del logo / detalle vivo |
+| Texto          | `#F3F6FF` | Titulares (texto claro)      |
 
-**Tipografías (Google Fonts):** Fraunces (display), Inter (texto), JetBrains Mono (datos).
+El motivo visual es un **grafo** (nodos y aristas): el fondo animado del hero, el
+icono y la sección de proceso comparten ese lenguaje. Reserva el verde para detalles.
+
+**Tipografías (Google Fonts):** Sora (display) e Inter (texto).
 
 ## Desarrollo local
 

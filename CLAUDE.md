@@ -26,12 +26,12 @@ No hay tests, lint ni paso de compilación.
 - **`web.config` solo aplica a IIS**, no a GitHub Pages. Define documento por defecto, tipos MIME (`.webp`, `.woff2`), caché larga de estáticos, cabeceras de seguridad y el *fallback* de 404 → `index.html`. Cambios equivalentes para GitHub Pages no tienen dónde configurarse; tenerlo presente al depender de comportamiento del servidor.
 - **`deploy-iis.ps1` copia solo lo que sirve el sitio**, excluyendo `.git`, `.gitignore`, `deploy-iis.ps1`, `README.md` y ahora también `CLAUDE.md`. Si se añade un archivo de solo-proyecto (no servible), añadirlo al array `$exclude` del script (línea ~42).
 
-## Sistema de marca (fuente de verdad: `css/styles.css`)
+## Sistema de marca v2.0 — oscuro (fuente de verdad: `css/styles.css`)
 
-Los colores viven como variables CSS en `:root` (`--tinta #10243E`, `--verde #3C8C6E`, `--hueso #F2EFE9`, `--grafito #454B54`, `--coral #E8623D`). **Usar las variables, no hex literales**, al estilar nuevos elementos. Tipografías vía Google Fonts: Fraunces (display), Inter (texto), JetBrains Mono (datos).
+Tema **oscuro corporativo** con motivo de **grafo** (nodos/aristas). Los colores viven como variables CSS en `:root` (`--bg #090E20`, `--ink #0A1024`, `--azul #3A63FF`, `--azul-br #6E90FF`, `--verde #36D6A6`, texto `--t1/--t2/--t3`). **Usar las variables, no hex literales**, al estilar nuevos elementos. El verde es solo para detalles (nodo del logo, puntos vivos), el azul es el color de acción. Tipografías vía Google Fonts: Sora (display) e Inter (texto).
 
-El isotipo es un **triángulo SVG inline** (tres círculos + tres líneas, uno de los círculos en verde) que se repite en header y footer dentro de `index.html`; no es un archivo de imagen. Si cambia la marca, editar ambas copias del SVG.
+El isotipo es un **triángulo SVG inline** (tres círculos + tres líneas, uno de los círculos en verde `#36D6A6`) que se repite en header y footer dentro de `index.html`; no es un archivo de imagen. Si cambia la marca, editar ambas copias del SVG.
 
 ## JavaScript
 
-`js/main.js` es una IIFE mínima: solo el toggle del menú móvil y el año dinámico del footer. Mantenerlo sin dependencias y sin estado global.
+`js/main.js` es una IIFE sin dependencias: menú móvil, año dinámico del footer, `.solid` del header al hacer scroll y el **fondo animado del hero** (red de nodos en `<canvas id="net">`). El canvas respeta `prefers-reduced-motion` (se congela), se pausa fuera de pantalla (IntersectionObserver) y al ocultar la pestaña, y escala al `devicePixelRatio`. Mantenerlo sin dependencias ni estado global.
