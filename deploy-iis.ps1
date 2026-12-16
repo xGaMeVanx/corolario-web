@@ -39,7 +39,7 @@ $src = $PSScriptRoot
 Write-Host "==> Copiando archivos a $DeployPath ..." -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $DeployPath | Out-Null
 # Copiar solo lo que sirve el sitio (excluir fuentes de proyecto)
-$exclude = @(".git", ".gitignore", "deploy-iis.ps1", "README.md")
+$exclude = @(".git", ".gitignore", "deploy-iis.ps1", "README.md", "CLAUDE.md")
 Get-ChildItem -Path $src -Force | Where-Object { $exclude -notcontains $_.Name } | ForEach-Object {
     Copy-Item $_.FullName -Destination $DeployPath -Recurse -Force
 }
