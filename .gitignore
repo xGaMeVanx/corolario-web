@@ -13,3 +13,6 @@ desktop.ini
 
 # No versionar artefactos de despliegue local
 /publish/
+
+# Documentación detallada solo local (para desarrolladores; no publicar en GitHub)
+*.local.md
