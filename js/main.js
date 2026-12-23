@@ -26,6 +26,55 @@
   var year = document.getElementById("year");
   if (year) { year.textContent = new Date().getFullYear(); }
 
+  /* ---------- Copiar correo (respaldo si no hay cliente de correo) ---------- */
+  var copyBtn = document.getElementById("copyMail");
+  if (copyBtn) {
+    var label = copyBtn.querySelector(".cm-label");
+    var orig = label ? label.textContent : "";
+    var timer = null;
+    var done = function () {
+      copyBtn.classList.add("copied");
+      if (label) { label.textContent = "¡Copiado!"; }
+      if (timer) { clearTimeout(timer); }
+      timer = setTimeout(function () {
+        copyBtn.classList.remove("copied");
+        if (label) { label.textContent = orig; }
+      }, 1800);
+    };
+    var fallbackCopy = function (mail) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = mail; ta.setAttribute("readonly", "");
+        ta.style.position = "absolute"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        done();
+      } catch (e) { /* sin portapapeles: el texto sigue visible para copiar a mano */ }
+    };
+    copyBtn.addEventListener("click", function () {
+      var mail = copyBtn.getAttribute("data-mail");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, function () { fallbackCopy(mail); });
+      } else {
+        fallbackCopy(mail);
+      }
+    });
+  }
+
+  /* ---------- "Enviar correo": abre Gmail en pestaña nueva y lanza el mailto ----------
+     window.open se ejecuta dentro del gesto de clic (no lo bloquea el navegador →
+     pestaña nueva fiable). No se llama a preventDefault, así que el mailto nativo
+     del href se dispara igual: quien tenga cliente de correo de escritorio lo verá
+     abrirse además de la pestaña de Gmail. */
+  var mailBtn = document.getElementById("mailBtn");
+  if (mailBtn) {
+    mailBtn.addEventListener("click", function () {
+      var mail = mailBtn.getAttribute("href").replace(/^mailto:/, "");
+      var gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(mail);
+      window.open(gmail, "_blank", "noopener");
+    });
+  }
+
   /* ---------- Encabezado sólido al hacer scroll ---------- */
   var hdr = document.getElementById("hdr");
   if (hdr) {
